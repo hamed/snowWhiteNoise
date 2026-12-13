@@ -36,7 +36,7 @@ The black box can be any thing:
 Ingredients
 -----------
 
-1.  [Arduino Due](https://amzn.to/3RQJB10) and its softwares
+1.  [Arduino Due](https://link.amazon/B096unXFi) and its softwares
 2.  A Linux based PC 
 3.  Python(2.7), Numpy, Matplotlib and pySerial
 4.  and of curse, A Black Box, to experiment with, 
@@ -126,7 +126,7 @@ An obvious choice for the InPut signal is sine wave, and like many other
 obvious choices in life, it is *boring*!
 We can do better than that, we can use white noise instead. It will give you 
 better result for the same amount of data points, in a wider range of frequencies. 
-The good news is that [Arduino Due](https://amzn.to/3RQJB10) has an on-chip True Random Number Generator, 
+The good news is that [Arduino Due](https://link.amazon/B096unXFi) has an on-chip True Random Number Generator,
 so producing a white noise is pretty strain forward.
 
 The diagram of our setup is like this:
@@ -186,3 +186,20 @@ The relation between the clocks are
 DACC send out the signal after 25 clocks, so we start DAC 25 clocks earlier than ADC.
 So we can be sure that  we are  measuring the center of the signal.
 
+
+References
+==========
+
+### Books
+
+* Julius S. Bendat and Allan G. Piersol, [*Random Data: Analysis and Measurement Procedures*, 4th ed.](https://link.amazon/B05vbTHwl)
+* Steven W. Smith, [*The Scientist and Engineer's Guide to Digital Signal Processing*](https://www.analog.com/en/resources/technical-books/scientist_engineers_guide.html) (free online)
+* Rik Pintelon and Johan Schoukens, [*System Identification: A Frequency Domain Approach*, 2nd ed.](https://link.amazon/B0j2WiZFR)
+
+### Boards
+
+* [Arduino Due (A000062)](https://link.amazon/B096unXFi), the board used in this project.
+* [Arduino GIGA R1 WiFi (ABX00063)](https://link.amazon/B0cxX3FLd) (untested alternative). The GIGA exposes `DAC1` and `A7`.
+  Port the sketch to the STM32 hardware TRNG and synchronized timer-triggered ADC/DAC DMA.
+  Send the binary stream over USB-C and move debug output to `Serial1`. Update the DAC scaling in the Python script.
+  Keep the existing serial format for 12-bit ADC samples. Full 16-bit capture requires a change to the format and decoder.

@@ -1,14 +1,5 @@
+# Band-stop filter
 
-Band-stop filter
-===============
+`DAC1` and `A7` share a node. An inductor and a 1 µF capacitor connect that node to ground in series.
 
-A7 is connected to DAC1.
-A7 and DAC1 are connected to ground by a 472 micor H inducatnce and 1 microF 
-capacitor in series.
-
-Therefore, 
-
-	f_c = 1/sqrt(2*pi*L*C) = 18KHz
-
-
- 
+The gain plot shows a notch near 2.45 kHz. With a 1 µF capacitor, `L = 1 / ((2πf)²C)` gives about 4.2 mH.
