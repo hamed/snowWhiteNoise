@@ -21,6 +21,20 @@ Hand-on research in complex systems.
 This code uses DMA so it is fast and can handle sampling rates up to 200kHz.
 I followed @pklaus code to handle buffers and use DMA and ADC.
 
+Examples
+--------
+
+Can white noise reveal the resonance of a 32.768 kHz quartz crystal?
+
+<p>
+  <a href="examples/README.md#low-pass-filter"><img src="examples/low-pass/1377456897_4194304_200000_gain.png" width="170" alt="Low-pass filter gain falls at high frequencies"></a>
+  <a href="examples/README.md#high-pass-filter"><img src="examples/high-pass/1377458700_4194304_200000_gain.png" width="170" alt="High-pass filter gain is low at low frequencies"></a>
+  <a href="examples/README.md#band-stop-filter"><img src="examples/band-stop/1377459879_4194304_200000_gain.png" width="170" alt="Band-stop filter gain has a notch near 2.45 kHz"></a>
+  <a href="examples/README.md#quartz-crystal"><img src="examples/crystal/1377453029_4194304_200000_gain.png" width="170" alt="Quartz crystal gain has a sharp peak near 32.8 kHz"></a>
+</p>
+
+[See the circuits and full plots](examples/README.md).
+
 The Black Box
 -------------
 
