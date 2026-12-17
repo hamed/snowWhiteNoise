@@ -1,0 +1,304 @@
+/* Additions to the original theme (stylesheet.css) for the examples,
+   diagrams and references. Colors come from the theme:
+   green #b5e853 for the input side, link blue #63c0f5 for the output side. */
+
+/* Section breaks use the theme's dashed rule. */
+#main_content hr {
+  margin: 40px 0;
+}
+
+/* Inline code reads like the theme's code blocks, at the size of the text around it
+   (a bare "monospace" font-family would make browsers shrink it). */
+#main_content code {
+  color: #b5e853;
+  font-family: Monaco, "Bitstream Vera Sans Mono", "Lucida Console", Terminal, monospace;
+  font-size: 1em;
+}
+
+/* The theme sets max-width on images but not height, so keep the aspect ratio. */
+#main_content img {
+  height: auto;
+}
+
+/* Example plots */
+
+figure {
+  margin: 0 0 20px;
+}
+
+figure img {
+  border-radius: 2px;
+}
+
+figcaption {
+  margin-top: 6px;
+  color: #aaa;
+  font-size: 13px;
+}
+
+.thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 20px;
+}
+
+.thumbs img {
+  border-radius: 2px;
+}
+
+details {
+  margin: 0 0 20px;
+}
+
+summary {
+  color: #b5e853;
+  cursor: pointer;
+}
+
+details[open] summary {
+  margin-bottom: 14px;
+}
+
+blockquote.warning {
+  color: #eaeaea;
+  border-left: 1px dashed #b5e853;
+}
+
+/* Schematics */
+
+.schematic {
+  display: block;
+  width: 100%;
+  max-width: 330px;
+  height: auto;
+  margin: 0 0 12px;
+}
+
+.schematic .w {
+  fill: none;
+  stroke: #b5e853;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.schematic .term {
+  fill: #151515;
+  stroke-width: 2;
+}
+
+.schematic .term.in {
+  stroke: #b5e853;
+}
+
+.schematic .term.out {
+  stroke: #63c0f5;
+}
+
+.schematic .dot {
+  fill: #b5e853;
+}
+
+.schematic text {
+  fill: #999;
+  font-size: 12px;
+}
+
+.schematic .pin {
+  text-anchor: middle;
+}
+
+.schematic .pin.in {
+  fill: #b5e853;
+}
+
+.schematic .pin.out {
+  fill: #63c0f5;
+}
+
+/* Diagrams sit in a box like the theme's code blocks. */
+
+.diagram {
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+}
+
+/* On narrow screens the diagrams keep a readable size and scroll sideways. */
+.diagram .scroll {
+  overflow-x: auto;
+}
+
+.diagram svg {
+  display: block;
+  width: 100%;
+  min-width: 540px;
+  height: auto;
+}
+
+.diagram figcaption {
+  margin-top: 10px;
+}
+
+.chain .node rect {
+  fill: #151515;
+  stroke: rgba(255, 255, 255, 0.3);
+  stroke-width: 1.5;
+}
+
+.chain .node.pc rect {
+  stroke: #b5e853;
+  stroke-dasharray: 5 4;
+}
+
+.chain .blackbox rect {
+  fill: #000;
+  stroke: #b5e853;
+  stroke-width: 1.5;
+}
+
+.chain text {
+  text-anchor: middle;
+}
+
+.chain .t {
+  fill: #eaeaea;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.chain .blackbox .t {
+  fill: #b5e853;
+}
+
+.chain .s {
+  fill: #999;
+  font-size: 12px;
+}
+
+.chain .tag {
+  fill: #666;
+  font-size: 11px;
+}
+
+.chain .start {
+  text-anchor: start;
+}
+
+.chain .end {
+  text-anchor: end;
+}
+
+.chain .wire {
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+}
+
+.chain .wire.c1 {
+  stroke: #b5e853;
+}
+
+.chain .wire.c2 {
+  stroke: #63c0f5;
+}
+
+.chain .s.c1,
+.chain .m1 {
+  fill: #b5e853;
+}
+
+.chain .s.c2,
+.chain .m2 {
+  fill: #63c0f5;
+}
+
+.timing text {
+  font-size: 12px;
+}
+
+.timing .sig {
+  fill: none;
+  stroke-width: 2;
+}
+
+.timing .c1 {
+  stroke: #b5e853;
+}
+
+.timing .c2 {
+  stroke: #63c0f5;
+}
+
+.timing .bus {
+  fill: rgba(181, 232, 83, 0.1);
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+}
+
+.timing .row {
+  font-weight: bold;
+  stroke: none;
+}
+
+.timing .row.c1 {
+  fill: #b5e853;
+}
+
+.timing .row.c2 {
+  fill: #63c0f5;
+}
+
+.timing .val {
+  fill: #eaeaea;
+  text-anchor: middle;
+}
+
+.timing .sub {
+  font-size: 9px;
+}
+
+.timing .guide {
+  stroke: #63c0f5;
+  stroke-opacity: 0.7;
+  stroke-width: 1.25;
+  stroke-dasharray: 3 4;
+}
+
+.timing .mark {
+  fill: #63c0f5;
+}
+
+.timing .dim {
+  fill: none;
+  stroke: #999;
+  stroke-width: 1.25;
+}
+
+.timing .note {
+  fill: #999;
+  font-size: 10px;
+}
+
+/* Footer */
+
+.footer {
+  color: #666;
+  font-size: 13px;
+}
+
+/* Small screens: keep the "./" before the title on screen. */
+
+@media (max-width: 720px) {
+  header h1 {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .thumbs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
