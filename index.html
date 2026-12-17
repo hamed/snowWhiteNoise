@@ -12,12 +12,24 @@
     <meta property="og:url" content="https://hamed.github.io/snowWhiteNoise/">
     <meta property="og:image" content="https://hamed.github.io/snowWhiteNoise/images/examples/crystal/1377453029_4194304_200000_gain.png">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c0e11'/%3E%3Cpath d='M4 17h4l2-8 3 14 3-12 2 9 2-5h8' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23040806'/%3E%3Cpath d='M4 17h4l2-8 3 14 3-12 2 9 2-5h8' fill='none' stroke='%235cff85' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <meta name="theme-color" content="#040806">
     <link rel="stylesheet" href="stylesheets/site.css">
   </head>
 
   <body>
     <a class="skip" href="#main">Skip to content</a>
+
+    <!-- Recolor the example plots: white background to screen black, black ink to light
+         gray-green, blue to phosphor green (gain) or CH1 yellow (input), green to CH2 cyan (output). -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <filter id="scope-gain" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="0.569 -0.9141 -0.3451 0 0.7059 -0.9999 0.0312 0.1686 0 0.8314 -1.0215 0.5234 -0.2157 0 0.7373 0 0 0 1 0"/>
+      </filter>
+      <filter id="scope-dual" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="-0.0703 -0.9141 0.2941 0 0.7059 -0.8234 0.0312 -0.0078 0 0.8314 -0.747 0.5234 -0.4902 0 0.7373 0 0 0 1 0"/>
+      </filter>
+    </svg>
 
     <header class="site-header">
       <nav class="nav wrap" aria-label="Sections">
@@ -49,14 +61,24 @@
           <a class="doi" href="https://zenodo.org/badge/latestdoi/21629/hamed/snowWhiteNoise"><img src="https://zenodo.org/badge/21629/hamed/snowWhiteNoise.svg" alt="DOI on Zenodo" width="186" height="20"></a>
         </div>
 
-        <figure class="hero-figure">
-          <a href="images/examples/crystal/1377453029_4194304_200000_gain.png">
-            <img src="images/examples/crystal/1377453029_4194304_200000_gain.png" width="800" height="600" alt="Gain of a 32.768 kHz quartz crystal against frequency, with a narrow peak near 32.8 kHz.">
-          </a>
-          <figcaption>
-            <strong>Can white noise reveal the resonance of a 32.768&nbsp;kHz quartz crystal?</strong>
-            Yes: the narrow spike near 32.8&nbsp;kHz is the crystal resonating. <a href="#crystal">See the circuit</a>.
-          </figcaption>
+        <figure class="scope">
+          <div class="scope-body">
+            <div class="scope-bar">
+              <span class="chip ch1"><span class="n">1</span>DAC1 · input</span>
+              <span class="chip ch2"><span class="n">2</span>A7 · output</span>
+              <span class="right">200 kS/s</span>
+              <button class="runstop" id="scope-run" type="button" aria-pressed="true" title="Freeze or resume the trace" hidden>RUN/STOP</button>
+            </div>
+            <div class="screen">
+              <canvas id="scope-canvas" role="img" aria-label="Simulated oscilloscope traces: white noise on channel 1, and the smaller, smoother output of the low-pass filter on channel 2."></canvas>
+            </div>
+            <div class="scope-bar bottom">
+              <span class="ch1">CH1 1 V/div</span>
+              <span class="ch2">CH2 500 mV/div</span>
+              <span class="right">100 µs/div</span>
+            </div>
+          </div>
+          <figcaption>Simulated in your browser: white noise on CH1, and on CH2 what the <a href="#low-pass">low-pass example</a> (10&nbsp;kΩ, 2.2&nbsp;nF) makes of it.</figcaption>
         </figure>
       </div>
     </section>
@@ -85,38 +107,44 @@
       <section class="section alt" id="examples">
         <div class="wrap">
           <h2>Examples</h2>
+          <p class="question">Can white noise reveal the resonance of a 32.768&nbsp;kHz quartz crystal? <a href="#crystal">See for yourself</a>.</p>
           <p class="section-lede">Four circuits, each measured with 4,194,304 samples per signal at 200,000 samples per second, about 21 seconds of data. The Arduino drives the circuit from <code>DAC1</code> and reads its output on <code>A7</code>.</p>
           <p class="prose">The gain at each frequency compares output power with input power. The input reference comes from the DAC codes, and the ADC measures the output. A gain of 0&nbsp;dB means equal power, and −3&nbsp;dB means about half the input power.</p>
           <div class="formula">gain(f) = 10 × log10( P<sub>out</sub>(f) / P<sub>in</sub>(f) )</div>
+          <ul class="legend" aria-label="Plot colors">
+            <li class="ch1">CH1 input <span>DAC1</span></li>
+            <li class="ch2">CH2 output <span>A7</span></li>
+            <li class="gain">Gain</li>
+          </ul>
 
           <div class="examples">
             <article class="example" id="low-pass">
               <h3>Low-pass filter</h3>
               <svg class="schematic" viewBox="0 0 300 124" role="img" aria-label="Schematic: a 10 kilohm resistor from DAC1 to A7, and a 2.2 nanofarad capacitor from A7 to ground.">
-                <text class="pin" x="28" y="20">DAC1</text>
-                <text class="pin" x="268" y="20">A7</text>
+                <text class="pin in" x="28" y="20">DAC1</text>
+                <text class="pin out" x="268" y="20">A7</text>
                 <path class="w" d="M32 36 H110 l5 -8 l10 16 l10 -16 l10 16 l10 -16 l10 16 l5 -8 H264"/>
                 <path class="w" d="M200 36 V70 M186 70 H214 M186 78 H214 M200 78 V100 M188 100 H212 M192 106 H208 M196 112 H204"/>
                 <circle class="dot" cx="200" cy="36" r="3"/>
-                <circle class="term" cx="28" cy="36" r="4"/>
-                <circle class="term" cx="268" cy="36" r="4"/>
+                <circle class="term in" cx="28" cy="36" r="4"/>
+                <circle class="term out" cx="268" cy="36" r="4"/>
                 <text x="140" y="62" text-anchor="middle">10 kΩ</text>
                 <text x="222" y="79">2.2 nF</text>
               </svg>
               <p class="circuit">A 10&nbsp;kΩ resistor connects <code>DAC1</code> to <code>A7</code>. A 2.2&nbsp;nF capacitor connects <code>A7</code> to ground.</p>
               <figure class="plot">
-                <a href="images/examples/low-pass/1377456897_4194304_200000_gain.png"><img src="images/examples/low-pass/1377456897_4194304_200000_gain.png" width="800" height="600" loading="lazy" alt="Low-pass gain stays near 0 dB at low frequencies and falls above the cutoff."></a>
+                <a href="images/examples/low-pass/1377456897_4194304_200000_gain.png"><img src="images/examples/low-pass/1377456897_4194304_200000_gain.png" class="trace-gain" width="800" height="600" loading="lazy" alt="Low-pass gain stays near 0 dB at low frequencies and falls above the cutoff."></a>
               </figure>
               <p>Low frequencies pass with little loss, and the gain falls as frequency rises. The cutoff from <code>1 / (2πRC)</code> is 7.2&nbsp;kHz, close to where the curve crosses −3&nbsp;dB.</p>
               <details>
                 <summary>Power spectrum and samples</summary>
                 <div class="plots">
                   <figure class="plot">
-                    <a href="images/examples/low-pass/1377456897_4194304_200000_power.png"><img src="images/examples/low-pass/1377456897_4194304_200000_power.png" width="800" height="600" loading="lazy" alt="The output power falls as frequency rises."></a>
+                    <a href="images/examples/low-pass/1377456897_4194304_200000_power.png"><img src="images/examples/low-pass/1377456897_4194304_200000_power.png" class="trace-dual" width="800" height="600" loading="lazy" alt="The output power falls as frequency rises."></a>
                     <figcaption>The output power falls as frequency rises.</figcaption>
                   </figure>
                   <figure class="plot">
-                    <a href="images/examples/low-pass/1377456897_4194304_200000_samples.png"><img src="images/examples/low-pass/1377456897_4194304_200000_samples.png" width="800" height="600" loading="lazy" alt="The output voltage changes more slowly than the input voltage."></a>
+                    <a href="images/examples/low-pass/1377456897_4194304_200000_samples.png"><img src="images/examples/low-pass/1377456897_4194304_200000_samples.png" class="trace-dual" width="800" height="600" loading="lazy" alt="The output voltage changes more slowly than the input voltage."></a>
                     <figcaption>The output voltage changes more slowly than the input voltage.</figcaption>
                   </figure>
                 </div>
@@ -126,30 +154,30 @@
             <article class="example" id="high-pass">
               <h3>High-pass filter</h3>
               <svg class="schematic" viewBox="0 0 300 124" role="img" aria-label="Schematic: a 100 nanofarad capacitor from DAC1 to A7, and a 472 microhenry inductor from A7 to ground.">
-                <text class="pin" x="28" y="20">DAC1</text>
-                <text class="pin" x="268" y="20">A7</text>
+                <text class="pin in" x="28" y="20">DAC1</text>
+                <text class="pin out" x="268" y="20">A7</text>
                 <path class="w" d="M32 36 H136 M136 22 V50 M144 22 V50 M144 36 H264"/>
                 <path class="w" d="M200 36 V54 a6 6 0 0 1 0 12 a6 6 0 0 1 0 12 a6 6 0 0 1 0 12 V100 M188 100 H212 M192 106 H208 M196 112 H204"/>
                 <circle class="dot" cx="200" cy="36" r="3"/>
-                <circle class="term" cx="28" cy="36" r="4"/>
-                <circle class="term" cx="268" cy="36" r="4"/>
+                <circle class="term in" cx="28" cy="36" r="4"/>
+                <circle class="term out" cx="268" cy="36" r="4"/>
                 <text x="140" y="68" text-anchor="middle">100 nF</text>
                 <text x="216" y="77">472 µH</text>
               </svg>
               <p class="circuit">A 100&nbsp;nF capacitor connects <code>DAC1</code> to <code>A7</code>. A 472&nbsp;µH inductor connects <code>A7</code> to ground.</p>
               <figure class="plot">
-                <a href="images/examples/high-pass/1377458700_4194304_200000_gain.png"><img src="images/examples/high-pass/1377458700_4194304_200000_gain.png" width="800" height="600" loading="lazy" alt="High-pass gain rises from about −13 dB at low frequencies and peaks near 9 kHz."></a>
+                <a href="images/examples/high-pass/1377458700_4194304_200000_gain.png"><img src="images/examples/high-pass/1377458700_4194304_200000_gain.png" class="trace-gain" width="800" height="600" loading="lazy" alt="High-pass gain rises from about −13 dB at low frequencies and peaks near 9 kHz."></a>
               </figure>
               <p>The circuit reduces low frequencies. The gain peaks near 9&nbsp;kHz, then falls and levels off. Many output samples sit near 0&nbsp;V, which suggests clipping at the ADC's lower limit.</p>
               <details>
                 <summary>Power spectrum and samples</summary>
                 <div class="plots">
                   <figure class="plot">
-                    <a href="images/examples/high-pass/1377458700_4194304_200000_power.png"><img src="images/examples/high-pass/1377458700_4194304_200000_power.png" width="800" height="600" loading="lazy" alt="The output power is lowest at low frequencies."></a>
+                    <a href="images/examples/high-pass/1377458700_4194304_200000_power.png"><img src="images/examples/high-pass/1377458700_4194304_200000_power.png" class="trace-dual" width="800" height="600" loading="lazy" alt="The output power is lowest at low frequencies."></a>
                     <figcaption>The output power is lowest at low frequencies.</figcaption>
                   </figure>
                   <figure class="plot">
-                    <a href="images/examples/high-pass/1377458700_4194304_200000_samples.png"><img src="images/examples/high-pass/1377458700_4194304_200000_samples.png" width="800" height="600" loading="lazy" alt="Many output samples sit near 0 V."></a>
+                    <a href="images/examples/high-pass/1377458700_4194304_200000_samples.png"><img src="images/examples/high-pass/1377458700_4194304_200000_samples.png" class="trace-dual" width="800" height="600" loading="lazy" alt="Many output samples sit near 0 V."></a>
                     <figcaption>Many output samples sit near 0&nbsp;V.</figcaption>
                   </figure>
                 </div>
@@ -159,30 +187,30 @@
             <article class="example" id="band-stop">
               <h3>Band-stop filter</h3>
               <svg class="schematic" viewBox="0 0 300 124" role="img" aria-label="Schematic: DAC1 and A7 share a node. An inductor and a 1 microfarad capacitor in series connect that node to ground.">
-                <text class="pin" x="28" y="20">DAC1</text>
-                <text class="pin" x="268" y="20">A7</text>
+                <text class="pin in" x="28" y="20">DAC1</text>
+                <text class="pin out" x="268" y="20">A7</text>
                 <path class="w" d="M32 36 H264"/>
                 <path class="w" d="M200 36 V44 a5 5 0 0 1 0 10 a5 5 0 0 1 0 10 a5 5 0 0 1 0 10 V80 M186 80 H214 M186 87 H214 M200 87 V100 M188 100 H212 M192 106 H208 M196 112 H204"/>
                 <circle class="dot" cx="200" cy="36" r="3"/>
-                <circle class="term" cx="28" cy="36" r="4"/>
-                <circle class="term" cx="268" cy="36" r="4"/>
+                <circle class="term in" cx="28" cy="36" r="4"/>
+                <circle class="term out" cx="268" cy="36" r="4"/>
                 <text x="212" y="63">L ≈ 4.2 mH</text>
                 <text x="222" y="88">1 µF</text>
               </svg>
               <p class="circuit"><code>DAC1</code> and <code>A7</code> share a node. An inductor and a 1&nbsp;µF capacitor connect that node to ground in series.</p>
               <figure class="plot">
-                <a href="images/examples/band-stop/1377459879_4194304_200000_gain.png"><img src="images/examples/band-stop/1377459879_4194304_200000_gain.png" width="800" height="600" loading="lazy" alt="Band-stop gain dips near 2.45 kHz and returns to about 0 dB on both sides."></a>
+                <a href="images/examples/band-stop/1377459879_4194304_200000_gain.png"><img src="images/examples/band-stop/1377459879_4194304_200000_gain.png" class="trace-gain" width="800" height="600" loading="lazy" alt="Band-stop gain dips near 2.45 kHz and returns to about 0 dB on both sides."></a>
               </figure>
               <p>At resonance, the path to ground has low impedance and the gain dips. The notch is near 2.45&nbsp;kHz. With a 1&nbsp;µF capacitor, <code>L = 1 / ((2πf)²C)</code> gives about 4.2&nbsp;mH.</p>
               <details>
                 <summary>Power spectrum and samples</summary>
                 <div class="plots">
                   <figure class="plot">
-                    <a href="images/examples/band-stop/1377459879_4194304_200000_power.png"><img src="images/examples/band-stop/1377459879_4194304_200000_power.png" width="800" height="600" loading="lazy" alt="The output power has a narrow notch near 2.45 kHz."></a>
+                    <a href="images/examples/band-stop/1377459879_4194304_200000_power.png"><img src="images/examples/band-stop/1377459879_4194304_200000_power.png" class="trace-dual" width="800" height="600" loading="lazy" alt="The output power has a narrow notch near 2.45 kHz."></a>
                     <figcaption>The output power has a narrow notch near 2.45&nbsp;kHz.</figcaption>
                   </figure>
                   <figure class="plot">
-                    <a href="images/examples/band-stop/1377459879_4194304_200000_samples.png"><img src="images/examples/band-stop/1377459879_4194304_200000_samples.png" width="800" height="600" loading="lazy" alt="Input and output voltages are close for most samples."></a>
+                    <a href="images/examples/band-stop/1377459879_4194304_200000_samples.png"><img src="images/examples/band-stop/1377459879_4194304_200000_samples.png" class="trace-dual" width="800" height="600" loading="lazy" alt="Input and output voltages are close for most samples."></a>
                     <figcaption>Input and output voltages are close for most samples.</figcaption>
                   </figure>
                 </div>
@@ -192,28 +220,28 @@
             <article class="example" id="crystal">
               <h3>Quartz crystal</h3>
               <svg class="schematic" viewBox="0 0 300 124" role="img" aria-label="Schematic: a 32.768 kilohertz quartz crystal from DAC1 to A7.">
-                <text class="pin" x="28" y="20">DAC1</text>
-                <text class="pin" x="268" y="20">A7</text>
+                <text class="pin in" x="28" y="20">DAC1</text>
+                <text class="pin out" x="268" y="20">A7</text>
                 <path class="w" d="M32 36 H128 M128 22 V50 M152 22 V50 M152 36 H264"/>
                 <rect class="w" x="133" y="26" width="14" height="20" rx="1"/>
-                <circle class="term" cx="28" cy="36" r="4"/>
-                <circle class="term" cx="268" cy="36" r="4"/>
+                <circle class="term in" cx="28" cy="36" r="4"/>
+                <circle class="term out" cx="268" cy="36" r="4"/>
                 <text x="140" y="70" text-anchor="middle">32.768 kHz</text>
               </svg>
               <p class="circuit">A 32.768&nbsp;kHz quartz crystal connects <code>DAC1</code> to <code>A7</code>.</p>
               <figure class="plot">
-                <a href="images/examples/crystal/1377453029_4194304_200000_gain.png"><img src="images/examples/crystal/1377453029_4194304_200000_gain.png" width="800" height="600" loading="lazy" alt="A narrow gain peak appears near 32.8 kHz."></a>
+                <a href="images/examples/crystal/1377453029_4194304_200000_gain.png"><img src="images/examples/crystal/1377453029_4194304_200000_gain.png" class="trace-gain" width="800" height="600" loading="lazy" alt="A narrow gain peak appears near 32.8 kHz."></a>
               </figure>
               <p>The narrow peak near 32.8&nbsp;kHz marks the crystal resonance. White noise finds it without sweeping a single sine wave.</p>
               <details>
                 <summary>Power spectrum and samples</summary>
                 <div class="plots">
                   <figure class="plot">
-                    <a href="images/examples/crystal/1377453029_4194304_200000_power.png"><img src="images/examples/crystal/1377453029_4194304_200000_power.png" width="800" height="600" loading="lazy" alt="The output power spectrum shows the narrow crystal peak."></a>
+                    <a href="images/examples/crystal/1377453029_4194304_200000_power.png"><img src="images/examples/crystal/1377453029_4194304_200000_power.png" class="trace-dual" width="800" height="600" loading="lazy" alt="The output power spectrum shows the narrow crystal peak."></a>
                     <figcaption>The output power spectrum shows the narrow crystal peak.</figcaption>
                   </figure>
                   <figure class="plot">
-                    <a href="images/examples/crystal/1377453029_4194304_200000_samples.png"><img src="images/examples/crystal/1377453029_4194304_200000_samples.png" width="800" height="600" loading="lazy" alt="The output voltage varies over a smaller range than the input voltage."></a>
+                    <a href="images/examples/crystal/1377453029_4194304_200000_samples.png"><img src="images/examples/crystal/1377453029_4194304_200000_samples.png" class="trace-dual" width="800" height="600" loading="lazy" alt="The output voltage varies over a smaller range than the input voltage."></a>
                     <figcaption>The output voltage varies over a smaller range than the input voltage.</figcaption>
                   </figure>
                 </div>
@@ -234,8 +262,11 @@
               <title id="chain-title">Signal chain</title>
               <desc id="chain-desc">The Arduino Due's true random number generator fills the buffer for DAC1, which drives the black box with white noise. The black box output goes to ADC pin A7. The DAC codes and the ADC readings both go to the PC over native USB.</desc>
               <defs>
-                <marker id="chain-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-                  <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
+                <marker id="chain-arrow-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                  <path class="m1" d="M0 0 L10 5 L0 10 z"/>
+                </marker>
+                <marker id="chain-arrow-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                  <path class="m2" d="M0 0 L10 5 L0 10 z"/>
                 </marker>
               </defs>
               <text class="tag" x="148" y="14">Arduino Due</text>
@@ -260,14 +291,14 @@
                 <text class="t" x="630" y="50">A7 · ADC</text>
                 <text class="s" x="630" y="69">12-bit input</text>
               </g>
-              <path class="wire" d="M120 54 H172" marker-end="url(#chain-arrow)"/>
-              <polyline class="wire" points="286,54 292,54 295,44 298,63 301,49 304,60 307,41 310,62 313,47 316,66 319,51 322,45 325,60 328,43 331,57 334,50 337,62 340,54 346,54" marker-end="url(#chain-arrow)"/>
-              <path class="wire" d="M490 54 H496 C505 38 514 38 523 54 S541 70 550 54 H556" marker-end="url(#chain-arrow)"/>
-              <path class="wire" d="M65 84 V144" marker-end="url(#chain-arrow)"/>
-              <path class="wire" d="M630 84 V144" marker-end="url(#chain-arrow)"/>
-              <text class="s start" x="76" y="119">DAC codes, over USB</text>
-              <text class="s end" x="619" y="119">ADC readings, over USB</text>
-              <g class="node">
+              <path class="wire c1" d="M120 54 H172" marker-end="url(#chain-arrow-1)"/>
+              <polyline class="wire c1" points="286,54 292,54 295,44 298,63 301,49 304,60 307,41 310,62 313,47 316,66 319,51 322,45 325,60 328,43 331,57 334,50 337,62 340,54 346,54" marker-end="url(#chain-arrow-1)"/>
+              <path class="wire c2" d="M490 54 H496 C505 38 514 38 523 54 S541 70 550 54 H556" marker-end="url(#chain-arrow-2)"/>
+              <path class="wire c1" d="M65 84 V144" marker-end="url(#chain-arrow-1)"/>
+              <path class="wire c2" d="M630 84 V144" marker-end="url(#chain-arrow-2)"/>
+              <text class="s start c1" x="76" y="119">DAC codes, over USB</text>
+              <text class="s end c2" x="619" y="119">ADC readings, over USB</text>
+              <g class="node pc">
                 <rect x="10" y="148" width="690" height="54" rx="8"/>
                 <text class="t" x="355" y="172">PC · snowWhiteNoise.py</text>
                 <text class="s" x="355" y="191">split the stream → power spectra → gain in dB</text>
@@ -321,14 +352,14 @@
             <div>
               <h3>Limits</h3>
               <dl class="specs">
-                <div>
-                  <dt>ADC input, A7</dt>
-                  <dd>0 – 3.3 V</dd>
-                </div>
-                <div>
-                  <dt>DAC output, DAC1</dt>
+                <div class="ch1">
+                  <dt><b>CH1</b> · DAC output, DAC1</dt>
                   <dd>0.55 – 2.75 V</dd>
                   <dd class="note">1/6 to 5/6 of 3.3&nbsp;V</dd>
+                </div>
+                <div class="ch2">
+                  <dt><b>CH2</b> · ADC input, A7</dt>
+                  <dd>0 – 3.3 V</dd>
                 </div>
                 <div>
                   <dt>Sampling rate</dt>
@@ -423,20 +454,20 @@
                 <line x1="520" y1="14" x2="520" y2="68"/>
                 <line x1="520" y1="100" x2="520" y2="176"/>
               </g>
-              <text class="row" x="12" y="40">TIOA1</text>
-              <text class="row" x="12" y="88">DAC1</text>
-              <text class="row" x="12" y="132">TIOA0</text>
-              <text class="row" x="12" y="170">ADC</text>
-              <path class="sig" d="M100 46 H153 V24 H240 V46 H293 V24 H380 V46 H433 V24 H520 V46 H573 V24 H584"/>
-              <path class="bus" d="M100 72 H164 L170 84 L164 96 H100"/>
-              <path class="bus" d="M170 84 L176 72 H304 L310 84 L304 96 H176 Z"/>
-              <path class="bus" d="M310 84 L316 72 H444 L450 84 L444 96 H316 Z"/>
-              <path class="bus" d="M584 72 H456 L450 84 L456 96 H584"/>
+              <text class="row c1" x="12" y="40">TIOA1</text>
+              <text class="row c1" x="12" y="88">DAC1</text>
+              <text class="row c2" x="12" y="132">TIOA0</text>
+              <text class="row c2" x="12" y="170">ADC</text>
+              <path class="sig c1" d="M100 46 H153 V24 H240 V46 H293 V24 H380 V46 H433 V24 H520 V46 H573 V24 H584"/>
+              <path class="bus c1" d="M100 72 H164 L170 84 L164 96 H100"/>
+              <path class="bus c1" d="M170 84 L176 72 H304 L310 84 L304 96 H176 Z"/>
+              <path class="bus c1" d="M310 84 L316 72 H444 L450 84 L444 96 H316 Z"/>
+              <path class="bus c1" d="M584 72 H456 L450 84 L456 96 H584"/>
               <text class="val" x="133" y="88">x<tspan class="sub" dy="4">0</tspan></text>
               <text class="val" x="240" y="88">x<tspan class="sub" dy="4">1</tspan></text>
               <text class="val" x="380" y="88">x<tspan class="sub" dy="4">2</tspan></text>
               <text class="val" x="517" y="88">x<tspan class="sub" dy="4">3</tspan></text>
-              <path class="sig" d="M100 116 H170 V138 H240 V116 H310 V138 H380 V116 H450 V138 H520 V116 H584"/>
+              <path class="sig c2" d="M100 116 H170 V138 H240 V116 H310 V138 H380 V116 H450 V138 H520 V116 H584"/>
               <path class="mark" d="M240 156 l-6 10 h12 z"/>
               <path class="mark" d="M380 156 l-6 10 h12 z"/>
               <path class="mark" d="M520 156 l-6 10 h12 z"/>
@@ -524,5 +555,124 @@
         <p><a href="https://github.com/hamed/snowWhiteNoise">Source on GitHub</a> · <a href="https://github.com/hamed/snowWhiteNoise/tree/master/examples">Example files</a> · <a href="https://zenodo.org/badge/latestdoi/21629/hamed/snowWhiteNoise">Cite on Zenodo</a></p>
       </div>
     </footer>
+    <script>
+      // Hero oscilloscope. A simulation, not a recording: uniform white noise like the
+      // Due's DAC output on CH1, and the same noise through the low-pass example on CH2.
+      (function () {
+        var canvas = document.getElementById("scope-canvas");
+        var button = document.getElementById("scope-run");
+        if (!canvas || !canvas.getContext || !button) return;
+        var ctx = canvas.getContext("2d");
+
+        var FS = 200000;                                    // samples per second
+        var N = 200;                                        // 200 samples = 1 ms = 10 divisions of 100 µs
+        var ALPHA = 1 - Math.exp(-2 * Math.PI * 7234 / FS); // one-pole RC low-pass, 10 kΩ and 2.2 nF
+        var CH1 = "#ffd23f", CH2 = "#3fd8ff", SCREEN = "#040806";
+        var width = 0, height = 0, out = 1.65, last = 0, pending = false, visible = true;
+        var running = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+        // Volts to pixels. Each channel is centered on 1.65 V, `center` divisions from the top.
+        function toY(volts, center, voltsPerDiv) {
+          return (height / 8) * (center - (volts - 1.65) / voltsPerDiv);
+        }
+
+        function trace(samples, color, center, voltsPerDiv) {
+          ctx.beginPath();
+          for (var i = 0; i < samples.length; i++) {
+            var x = (i / (samples.length - 1)) * width;
+            var y = toY(samples[i], center, voltsPerDiv);
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.lineWidth = 1.4;
+          ctx.lineJoin = "round";
+          ctx.strokeStyle = color;
+          ctx.shadowColor = color;
+          ctx.shadowBlur = 6;
+          ctx.stroke();
+          ctx.shadowBlur = 0;
+        }
+
+        function marker(label, color, center) {
+          var y = (height / 8) * center;
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.moveTo(0, y - 8);
+          ctx.lineTo(16, y);
+          ctx.lineTo(0, y + 8);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = SCREEN;
+          ctx.font = "bold 10px ui-monospace, monospace";
+          ctx.fillText(label, 2, y + 3.5);
+        }
+
+        function sweep() {
+          if (!width || !height) return;
+          // Phosphor persistence: fade the earlier sweeps instead of clearing them.
+          ctx.globalCompositeOperation = "destination-out";
+          ctx.fillStyle = "rgba(0, 0, 0, 0.45)";
+          ctx.fillRect(0, 0, width, height);
+          ctx.globalCompositeOperation = "source-over";
+          var input = [], output = [];
+          for (var i = 0; i < N; i++) {
+            var v = 0.55 + 2.2 * Math.random(); // DAC1 spans 1/6 to 5/6 of 3.3 V
+            out += ALPHA * (v - out);
+            input.push(v);
+            output.push(out);
+          }
+          trace(input, CH1, 2, 1);
+          trace(output, CH2, 6, 0.5);
+          marker("1", CH1, 2);
+          marker("2", CH2, 6);
+        }
+
+        function resize() {
+          var dpr = window.devicePixelRatio || 1;
+          var rect = canvas.getBoundingClientRect();
+          width = rect.width;
+          height = rect.height;
+          canvas.width = Math.round(width * dpr);
+          canvas.height = Math.round(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          sweep();
+        }
+
+        function loop(time) {
+          pending = false;
+          if (!running || !visible) return;
+          if (time - last > 60) {
+            last = time;
+            sweep();
+          }
+          start();
+        }
+
+        function start() {
+          if (running && visible && !pending) {
+            pending = true;
+            requestAnimationFrame(loop);
+          }
+        }
+
+        button.hidden = false;
+        button.setAttribute("aria-pressed", String(running));
+        button.addEventListener("click", function () {
+          running = !running;
+          button.setAttribute("aria-pressed", String(running));
+          start();
+        });
+
+        if ("IntersectionObserver" in window) {
+          new IntersectionObserver(function (entries) {
+            visible = entries[0].isIntersecting;
+            start();
+          }).observe(canvas);
+        }
+
+        window.addEventListener("resize", resize);
+        resize();
+        start();
+      })();
+    </script>
   </body>
 </html>
