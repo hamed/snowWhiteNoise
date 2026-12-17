@@ -1,46 +1,528 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
-    <meta charset='utf-8'>
-    <meta http-equiv="X-UA-Compatible" content="chrome=1">
-
-    <link rel="stylesheet" type="text/css" href="stylesheets/stylesheet.css" media="screen">
-    <link rel="stylesheet" type="text/css" href="stylesheets/github-dark.css" media="screen">
-    <link rel="stylesheet" type="text/css" href="stylesheets/print.css" media="print">
-
-    <title>snowWhiteNoise by hamed</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Snow White Noise and the Black Box</title>
+    <meta name="description" content="Measure the frequency response of any filter, amplifier or circuit up to 100 kHz with an Arduino Due, white noise from its true random number generator, and a Python script.">
+    <link rel="canonical" href="https://hamed.github.io/snowWhiteNoise/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Snow White Noise and the Black Box">
+    <meta property="og:description" content="An Arduino Due and a PC give you the frequency response of any device, filter or amplifier, up to 100 kHz.">
+    <meta property="og:url" content="https://hamed.github.io/snowWhiteNoise/">
+    <meta property="og:image" content="https://hamed.github.io/snowWhiteNoise/images/examples/crystal/1377453029_4194304_200000_gain.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c0e11'/%3E%3Cpath d='M4 17h4l2-8 3 14 3-12 2 9 2-5h8' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="stylesheets/site.css">
   </head>
 
   <body>
+    <a class="skip" href="#main">Skip to content</a>
 
-    <header>
-      <div class="container">
-        <h1>snowWhiteNoise</h1>
-        <h2>An Arduino Due and a PC give you the frequency response of any device, filter or amplifier, up to 100kHz.</h2>
-
-        <section id="downloads">
-          <a href="https://github.com/hamed/snowWhiteNoise/zipball/master" class="btn">Download as .zip</a>
-          <a href="https://github.com/hamed/snowWhiteNoise/tarball/master" class="btn">Download as .tar.gz</a>
-          <a href="https://github.com/hamed/snowWhiteNoise" class="btn btn-github"><span class="icon"></span>View on GitHub</a>
-        </section>
-      </div>
+    <header class="site-header">
+      <nav class="nav wrap" aria-label="Sections">
+        <a class="brand" href="#top">snowWhiteNoise</a>
+        <ul>
+          <li><a href="#examples">Examples</a></li>
+          <li><a href="#how-it-works">How it works</a></li>
+          <li><a href="#get-started">Get started</a></li>
+          <li><a href="#parameters">Parameters</a></li>
+          <li><a href="#timing">Timing</a></li>
+          <li><a href="#references">References</a></li>
+          <li><a href="https://github.com/hamed/snowWhiteNoise">GitHub</a></li>
+        </ul>
+      </nav>
     </header>
 
-    <div class="container">
-      <section id="main_content">
-        <p>If you have got a Black Box and you want to know its frequency response, Snow White Noise is for you. If you want to learn or teach filters, FFT, power spectrum and white noise analysis, Snow White Noise is for you.</p>
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Arduino Due · white noise · Python</p>
+          <h1>Snow White Noise <span>and the Black Box</span></h1>
+          <p class="lede">Got a black box and want to know its frequency response? Snow White Noise feeds it white noise from an Arduino Due, records what comes out, and plots gain against frequency up to 100&nbsp;kHz.</p>
+          <p class="hero-sub">It is also a hands-on way to learn or teach filters, the FFT, power spectra and white-noise analysis. You get the raw data too, for your own analysis.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://github.com/hamed/snowWhiteNoise">View on GitHub</a>
+            <a class="btn" href="https://github.com/hamed/snowWhiteNoise/zipball/master">Download .zip</a>
+            <a class="btn" href="https://github.com/hamed/snowWhiteNoise/tarball/master">Download .tar.gz</a>
+          </div>
+          <a class="doi" href="https://zenodo.org/badge/latestdoi/21629/hamed/snowWhiteNoise"><img src="https://zenodo.org/badge/21629/hamed/snowWhiteNoise.svg" alt="DOI on Zenodo" width="186" height="20"></a>
+        </div>
 
-<p>snowWhiteNoise sends white noise to your black box and then records output of your black box and make a Gain-Frequency graph of you device. You can also have the raw data and do your own analysis on them.</p>
+        <figure class="hero-figure">
+          <a href="images/examples/crystal/1377453029_4194304_200000_gain.png">
+            <img src="images/examples/crystal/1377453029_4194304_200000_gain.png" width="800" height="600" alt="Gain of a 32.768 kHz quartz crystal against frequency, with a narrow peak near 32.8 kHz.">
+          </a>
+          <figcaption>
+            <strong>Can white noise reveal the resonance of a 32.768&nbsp;kHz quartz crystal?</strong>
+            Yes: the narrow spike near 32.8&nbsp;kHz is the crystal resonating. <a href="#crystal">See the circuit</a>.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
 
-<p>I wrote this codes to test my home made preamp. I have got the inspiration while attending Hand-on research in complex systems. <a href="http://www.handsonresearch.org/">http://www.handsonresearch.org/</a></p>
-
-<p>This code uses DMA so it is fast and can handle sampling rates up to 200kHz.
-I followed <a href="https://github.com/pklaus" class="user-mention">@pklaus</a> code to handle buffers and use DMA and ADC.</p>
-
-<p><a href="https://zenodo.org/badge/latestdoi/21629/hamed/snowWhiteNoise">You can cite this work</a></p>
+    <main id="main">
+      <section class="section" id="about">
+        <div class="wrap two-col">
+          <div>
+            <h2>The black box can be anything</h2>
+            <p>Anything that accepts an input signal and gives you back an output signal:</p>
+            <ul class="list">
+              <li>a home-made neural recording device,</li>
+              <li>a brand new hi-fi system,</li>
+              <li>an optoelectronic coupler,</li>
+              <li>any passive or active high-pass, low-pass, band-pass or band-stop filter.</li>
+            </ul>
+          </div>
+          <div>
+            <h2>Where it comes from</h2>
+            <p>Snow White Noise was written to test a home-made preamp. The inspiration came from <a href="https://handsonresearch.org/">Hands-on Research in Complex Systems</a>.</p>
+            <p>The Arduino sketch moves data with DMA, so it keeps up with 200,000 samples per second. Its buffer, DMA and ADC handling follows code by <a href="https://github.com/pklaus">@pklaus</a>.</p>
+          </div>
+        </div>
       </section>
-    </div>
 
-    
+      <section class="section alt" id="examples">
+        <div class="wrap">
+          <h2>Examples</h2>
+          <p class="section-lede">Four circuits, each measured with 4,194,304 samples per signal at 200,000 samples per second, about 21 seconds of data. The Arduino drives the circuit from <code>DAC1</code> and reads its output on <code>A7</code>.</p>
+          <p class="prose">The gain at each frequency compares output power with input power. The input reference comes from the DAC codes, and the ADC measures the output. A gain of 0&nbsp;dB means equal power, and −3&nbsp;dB means about half the input power.</p>
+          <div class="formula">gain(f) = 10 × log10( P<sub>out</sub>(f) / P<sub>in</sub>(f) )</div>
+
+          <div class="examples">
+            <article class="example" id="low-pass">
+              <h3>Low-pass filter</h3>
+              <svg class="schematic" viewBox="0 0 300 124" role="img" aria-label="Schematic: a 10 kilohm resistor from DAC1 to A7, and a 2.2 nanofarad capacitor from A7 to ground.">
+                <text class="pin" x="28" y="20">DAC1</text>
+                <text class="pin" x="268" y="20">A7</text>
+                <path class="w" d="M32 36 H110 l5 -8 l10 16 l10 -16 l10 16 l10 -16 l10 16 l5 -8 H264"/>
+                <path class="w" d="M200 36 V70 M186 70 H214 M186 78 H214 M200 78 V100 M188 100 H212 M192 106 H208 M196 112 H204"/>
+                <circle class="dot" cx="200" cy="36" r="3"/>
+                <circle class="term" cx="28" cy="36" r="4"/>
+                <circle class="term" cx="268" cy="36" r="4"/>
+                <text x="140" y="62" text-anchor="middle">10 kΩ</text>
+                <text x="222" y="79">2.2 nF</text>
+              </svg>
+              <p class="circuit">A 10&nbsp;kΩ resistor connects <code>DAC1</code> to <code>A7</code>. A 2.2&nbsp;nF capacitor connects <code>A7</code> to ground.</p>
+              <figure class="plot">
+                <a href="images/examples/low-pass/1377456897_4194304_200000_gain.png"><img src="images/examples/low-pass/1377456897_4194304_200000_gain.png" width="800" height="600" loading="lazy" alt="Low-pass gain stays near 0 dB at low frequencies and falls above the cutoff."></a>
+              </figure>
+              <p>Low frequencies pass with little loss, and the gain falls as frequency rises. The cutoff from <code>1 / (2πRC)</code> is 7.2&nbsp;kHz, close to where the curve crosses −3&nbsp;dB.</p>
+              <details>
+                <summary>Power spectrum and samples</summary>
+                <div class="plots">
+                  <figure class="plot">
+                    <a href="images/examples/low-pass/1377456897_4194304_200000_power.png"><img src="images/examples/low-pass/1377456897_4194304_200000_power.png" width="800" height="600" loading="lazy" alt="The output power falls as frequency rises."></a>
+                    <figcaption>The output power falls as frequency rises.</figcaption>
+                  </figure>
+                  <figure class="plot">
+                    <a href="images/examples/low-pass/1377456897_4194304_200000_samples.png"><img src="images/examples/low-pass/1377456897_4194304_200000_samples.png" width="800" height="600" loading="lazy" alt="The output voltage changes more slowly than the input voltage."></a>
+                    <figcaption>The output voltage changes more slowly than the input voltage.</figcaption>
+                  </figure>
+                </div>
+              </details>
+            </article>
+
+            <article class="example" id="high-pass">
+              <h3>High-pass filter</h3>
+              <svg class="schematic" viewBox="0 0 300 124" role="img" aria-label="Schematic: a 100 nanofarad capacitor from DAC1 to A7, and a 472 microhenry inductor from A7 to ground.">
+                <text class="pin" x="28" y="20">DAC1</text>
+                <text class="pin" x="268" y="20">A7</text>
+                <path class="w" d="M32 36 H136 M136 22 V50 M144 22 V50 M144 36 H264"/>
+                <path class="w" d="M200 36 V54 a6 6 0 0 1 0 12 a6 6 0 0 1 0 12 a6 6 0 0 1 0 12 V100 M188 100 H212 M192 106 H208 M196 112 H204"/>
+                <circle class="dot" cx="200" cy="36" r="3"/>
+                <circle class="term" cx="28" cy="36" r="4"/>
+                <circle class="term" cx="268" cy="36" r="4"/>
+                <text x="140" y="68" text-anchor="middle">100 nF</text>
+                <text x="216" y="77">472 µH</text>
+              </svg>
+              <p class="circuit">A 100&nbsp;nF capacitor connects <code>DAC1</code> to <code>A7</code>. A 472&nbsp;µH inductor connects <code>A7</code> to ground.</p>
+              <figure class="plot">
+                <a href="images/examples/high-pass/1377458700_4194304_200000_gain.png"><img src="images/examples/high-pass/1377458700_4194304_200000_gain.png" width="800" height="600" loading="lazy" alt="High-pass gain rises from about −13 dB at low frequencies and peaks near 9 kHz."></a>
+              </figure>
+              <p>The circuit reduces low frequencies. The gain peaks near 9&nbsp;kHz, then falls and levels off. Many output samples sit near 0&nbsp;V, which suggests clipping at the ADC's lower limit.</p>
+              <details>
+                <summary>Power spectrum and samples</summary>
+                <div class="plots">
+                  <figure class="plot">
+                    <a href="images/examples/high-pass/1377458700_4194304_200000_power.png"><img src="images/examples/high-pass/1377458700_4194304_200000_power.png" width="800" height="600" loading="lazy" alt="The output power is lowest at low frequencies."></a>
+                    <figcaption>The output power is lowest at low frequencies.</figcaption>
+                  </figure>
+                  <figure class="plot">
+                    <a href="images/examples/high-pass/1377458700_4194304_200000_samples.png"><img src="images/examples/high-pass/1377458700_4194304_200000_samples.png" width="800" height="600" loading="lazy" alt="Many output samples sit near 0 V."></a>
+                    <figcaption>Many output samples sit near 0&nbsp;V.</figcaption>
+                  </figure>
+                </div>
+              </details>
+            </article>
+
+            <article class="example" id="band-stop">
+              <h3>Band-stop filter</h3>
+              <svg class="schematic" viewBox="0 0 300 124" role="img" aria-label="Schematic: DAC1 and A7 share a node. An inductor and a 1 microfarad capacitor in series connect that node to ground.">
+                <text class="pin" x="28" y="20">DAC1</text>
+                <text class="pin" x="268" y="20">A7</text>
+                <path class="w" d="M32 36 H264"/>
+                <path class="w" d="M200 36 V44 a5 5 0 0 1 0 10 a5 5 0 0 1 0 10 a5 5 0 0 1 0 10 V80 M186 80 H214 M186 87 H214 M200 87 V100 M188 100 H212 M192 106 H208 M196 112 H204"/>
+                <circle class="dot" cx="200" cy="36" r="3"/>
+                <circle class="term" cx="28" cy="36" r="4"/>
+                <circle class="term" cx="268" cy="36" r="4"/>
+                <text x="212" y="63">L ≈ 4.2 mH</text>
+                <text x="222" y="88">1 µF</text>
+              </svg>
+              <p class="circuit"><code>DAC1</code> and <code>A7</code> share a node. An inductor and a 1&nbsp;µF capacitor connect that node to ground in series.</p>
+              <figure class="plot">
+                <a href="images/examples/band-stop/1377459879_4194304_200000_gain.png"><img src="images/examples/band-stop/1377459879_4194304_200000_gain.png" width="800" height="600" loading="lazy" alt="Band-stop gain dips near 2.45 kHz and returns to about 0 dB on both sides."></a>
+              </figure>
+              <p>At resonance, the path to ground has low impedance and the gain dips. The notch is near 2.45&nbsp;kHz. With a 1&nbsp;µF capacitor, <code>L = 1 / ((2πf)²C)</code> gives about 4.2&nbsp;mH.</p>
+              <details>
+                <summary>Power spectrum and samples</summary>
+                <div class="plots">
+                  <figure class="plot">
+                    <a href="images/examples/band-stop/1377459879_4194304_200000_power.png"><img src="images/examples/band-stop/1377459879_4194304_200000_power.png" width="800" height="600" loading="lazy" alt="The output power has a narrow notch near 2.45 kHz."></a>
+                    <figcaption>The output power has a narrow notch near 2.45&nbsp;kHz.</figcaption>
+                  </figure>
+                  <figure class="plot">
+                    <a href="images/examples/band-stop/1377459879_4194304_200000_samples.png"><img src="images/examples/band-stop/1377459879_4194304_200000_samples.png" width="800" height="600" loading="lazy" alt="Input and output voltages are close for most samples."></a>
+                    <figcaption>Input and output voltages are close for most samples.</figcaption>
+                  </figure>
+                </div>
+              </details>
+            </article>
+
+            <article class="example" id="crystal">
+              <h3>Quartz crystal</h3>
+              <svg class="schematic" viewBox="0 0 300 124" role="img" aria-label="Schematic: a 32.768 kilohertz quartz crystal from DAC1 to A7.">
+                <text class="pin" x="28" y="20">DAC1</text>
+                <text class="pin" x="268" y="20">A7</text>
+                <path class="w" d="M32 36 H128 M128 22 V50 M152 22 V50 M152 36 H264"/>
+                <rect class="w" x="133" y="26" width="14" height="20" rx="1"/>
+                <circle class="term" cx="28" cy="36" r="4"/>
+                <circle class="term" cx="268" cy="36" r="4"/>
+                <text x="140" y="70" text-anchor="middle">32.768 kHz</text>
+              </svg>
+              <p class="circuit">A 32.768&nbsp;kHz quartz crystal connects <code>DAC1</code> to <code>A7</code>.</p>
+              <figure class="plot">
+                <a href="images/examples/crystal/1377453029_4194304_200000_gain.png"><img src="images/examples/crystal/1377453029_4194304_200000_gain.png" width="800" height="600" loading="lazy" alt="A narrow gain peak appears near 32.8 kHz."></a>
+              </figure>
+              <p>The narrow peak near 32.8&nbsp;kHz marks the crystal resonance. White noise finds it without sweeping a single sine wave.</p>
+              <details>
+                <summary>Power spectrum and samples</summary>
+                <div class="plots">
+                  <figure class="plot">
+                    <a href="images/examples/crystal/1377453029_4194304_200000_power.png"><img src="images/examples/crystal/1377453029_4194304_200000_power.png" width="800" height="600" loading="lazy" alt="The output power spectrum shows the narrow crystal peak."></a>
+                    <figcaption>The output power spectrum shows the narrow crystal peak.</figcaption>
+                  </figure>
+                  <figure class="plot">
+                    <a href="images/examples/crystal/1377453029_4194304_200000_samples.png"><img src="images/examples/crystal/1377453029_4194304_200000_samples.png" width="800" height="600" loading="lazy" alt="The output voltage varies over a smaller range than the input voltage."></a>
+                    <figcaption>The output voltage varies over a smaller range than the input voltage.</figcaption>
+                  </figure>
+                </div>
+              </details>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="how-it-works">
+        <div class="wrap">
+          <h2>How it works</h2>
+          <p class="section-lede">Feed the black box a known signal, record what comes out, and compare the two, frequency by frequency.</p>
+
+          <figure class="diagram">
+            <div class="scroll">
+            <svg class="chain" viewBox="0 0 710 210" role="img" aria-labelledby="chain-title chain-desc">
+              <title id="chain-title">Signal chain</title>
+              <desc id="chain-desc">The Arduino Due's true random number generator fills the buffer for DAC1, which drives the black box with white noise. The black box output goes to ADC pin A7. The DAC codes and the ADC readings both go to the PC over native USB.</desc>
+              <defs>
+                <marker id="chain-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                  <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
+                </marker>
+              </defs>
+              <text class="tag" x="148" y="14">Arduino Due</text>
+              <text class="tag" x="630" y="14">Arduino Due</text>
+              <g class="node">
+                <rect x="10" y="24" width="110" height="60" rx="8"/>
+                <text class="t" x="65" y="50">TRNG</text>
+                <text class="s" x="65" y="69">random numbers</text>
+              </g>
+              <g class="node">
+                <rect x="176" y="24" width="110" height="60" rx="8"/>
+                <text class="t" x="231" y="50">DAC1</text>
+                <text class="s" x="231" y="69">12-bit output</text>
+              </g>
+              <g class="node blackbox">
+                <rect x="350" y="16" width="140" height="76" rx="6"/>
+                <text class="t" x="420" y="50">BLACK BOX</text>
+                <text class="s" x="420" y="70">your circuit</text>
+              </g>
+              <g class="node">
+                <rect x="560" y="24" width="140" height="60" rx="8"/>
+                <text class="t" x="630" y="50">A7 · ADC</text>
+                <text class="s" x="630" y="69">12-bit input</text>
+              </g>
+              <path class="wire" d="M120 54 H172" marker-end="url(#chain-arrow)"/>
+              <polyline class="wire" points="286,54 292,54 295,44 298,63 301,49 304,60 307,41 310,62 313,47 316,66 319,51 322,45 325,60 328,43 331,57 334,50 337,62 340,54 346,54" marker-end="url(#chain-arrow)"/>
+              <path class="wire" d="M490 54 H496 C505 38 514 38 523 54 S541 70 550 54 H556" marker-end="url(#chain-arrow)"/>
+              <path class="wire" d="M65 84 V144" marker-end="url(#chain-arrow)"/>
+              <path class="wire" d="M630 84 V144" marker-end="url(#chain-arrow)"/>
+              <text class="s start" x="76" y="119">DAC codes, over USB</text>
+              <text class="s end" x="619" y="119">ADC readings, over USB</text>
+              <g class="node">
+                <rect x="10" y="148" width="690" height="54" rx="8"/>
+                <text class="t" x="355" y="172">PC · snowWhiteNoise.py</text>
+                <text class="s" x="355" y="191">split the stream → power spectra → gain in dB</text>
+              </g>
+            </svg>
+            </div>
+            <figcaption>White noise goes in, filtered noise comes out. Both signals reach the PC, so the script always compares the output with exactly what was sent.</figcaption>
+          </figure>
+
+          <div class="points">
+            <div class="point">
+              <h3>Why white noise?</h3>
+              <p>The obvious test signal is a sine wave, swept one frequency at a time. Like many obvious choices in life, it is boring. White noise carries every frequency at once, so the same number of samples gives a better result over a wider band.</p>
+            </div>
+            <div class="point">
+              <h3>Where the noise comes from</h3>
+              <p>The Arduino Due has an on-chip true random number generator (TRNG), so making white noise is straightforward. Each 32-bit random word becomes two 12-bit codes for the DAC.</p>
+            </div>
+            <div class="point">
+              <h3>One stream, two signals</h3>
+              <p>DAC codes and ADC readings share the Due's native USB port. DAC codes have their most significant bit set to 1, so the script can tell them apart. Each sample costs 4 bytes: 2 for the code sent and 2 for the reading.</p>
+            </div>
+          </div>
+
+          <h3>From samples to a gain curve</h3>
+          <ol class="flow">
+            <li>The script separates the stream into input (DAC codes) and output (ADC readings). It rescales the DAC codes to the ADC's voltage scale, because <code>DAC1</code> only spans 1/6 to 5/6 of 3.3&nbsp;V.</li>
+            <li>It estimates the power spectrum of each signal. The data are cut into segments of <code>NFFT</code> points, the FFT of each segment is taken, and the results are averaged (Welch's method).</li>
+            <li>The gain at each frequency is <code>10 × log10(P<sub>out</sub> / P<sub>in</sub>)</code>, plotted on a log frequency axis with a tick at −3&nbsp;dB.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section alt" id="get-started">
+        <div class="wrap">
+          <h2>Get started</h2>
+          <div class="two-col">
+            <div>
+              <h3>What you need</h3>
+              <ul class="list">
+                <li>An <a href="https://link.amazon/B096unXFi">Arduino Due</a> and the Arduino software, with the Scheduler library the sketch uses.</li>
+                <li>A Linux-based PC.</li>
+                <li>Python 2.7 with NumPy, Matplotlib and pySerial.</li>
+                <li>A black box to experiment with.</li>
+                <li>Circuits to protect your black box and the Arduino against over-voltage and overload.</li>
+              </ul>
+              <div class="callout" role="note">
+                <p><strong>Take the protection seriously.</strong> Without it you may damage your Arduino or your brand new hi-fi. The DAC is fragile: the sketch uses <code>DAC1</code> because <code>DAC0</code> on the author's board was most likely destroyed during experiments.</p>
+              </div>
+            </div>
+            <div>
+              <h3>Limits</h3>
+              <dl class="specs">
+                <div>
+                  <dt>ADC input, A7</dt>
+                  <dd>0 – 3.3 V</dd>
+                </div>
+                <div>
+                  <dt>DAC output, DAC1</dt>
+                  <dd>0.55 – 2.75 V</dd>
+                  <dd class="note">1/6 to 5/6 of 3.3&nbsp;V</dd>
+                </div>
+                <div>
+                  <dt>Sampling rate</dt>
+                  <dd>up to 200 kS/s</dd>
+                  <dd class="note">so frequencies up to 100&nbsp;kHz</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <h3>Steps</h3>
+          <ol class="steps">
+            <li>Upload the Arduino code, <a href="https://github.com/hamed/snowWhiteNoise/blob/master/snowWhiteNoise.ino"><code>snowWhiteNoise.ino</code></a>, to your Arduino Due.</li>
+            <li>Connect the Arduino to the PC through its <strong>Native USB</strong> port.</li>
+            <li>Connect the input of your black box to the <code>DAC1</code> and <code>GND</code> pins, through the protection circuit.</li>
+            <li>Connect the output of your black box to the <code>A7</code> and <code>GND</code> pins, through the protection circuit.</li>
+            <li>If needed, edit the number of samples and the sampling rate in <a href="https://github.com/hamed/snowWhiteNoise/blob/master/snowWhiteNoise.py"><code>snowWhiteNoise.py</code></a>.</li>
+            <li>
+              Run the script on your PC:
+              <pre><code>python snowWhiteNoise.py --serial-port /dev/ttyACM0</code></pre>
+              Your port may differ from <code>/dev/ttyACM0</code>. If everything is right, you will see a graph. Close it to see the next one.
+            </li>
+            <li>Change anything you like in your black box or the script, then go back to step 6. There is no need to reset the Arduino.</li>
+          </ol>
+
+          <h3>What you get</h3>
+          <p class="prose">Three figures: the power spectra of input and output, the gain in dB, and the last 1000 samples in volts. To save them instead of showing them, add <code>--format</code>:</p>
+          <pre><code>python snowWhiteNoise.py --serial-port /dev/ttyACM0 --format png</code></pre>
+          <p class="prose">Other formats work too, such as <code>pdf</code>, <code>eps</code> and <code>svg</code>. Files are named <code>seconds-since-epoch_nSamples_samplingRate_power.png</code>, and likewise <code>_gain</code> and <code>_samples</code>. The plots on this page kept those names, so <code>1377453029_4194304_200000_gain.png</code> is 4,194,304 samples at 200,000 samples per second.</p>
+        </div>
+      </section>
+
+      <section class="section" id="parameters">
+        <div class="wrap">
+          <h2>Parameters</h2>
+          <p class="section-lede">Three variables at the top of <code>snowWhiteNoise.py</code>. The script sends the number of samples and the sampling rate to the Arduino at the start of each run, so you never re-upload the sketch to change them.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Variable</th>
+                  <th scope="col">Default</th>
+                  <th scope="col">Rules</th>
+                  <th scope="col">What it does</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>nSamples</code></td>
+                  <td><code>2**22</code><br><span class="small">4,194,304</span></td>
+                  <td>A power of two, at least 1024 and larger than <code>NFFT</code>.</td>
+                  <td>Samples recorded per signal. At 200&nbsp;kS/s, the default takes about 21 seconds and moves 16&nbsp;MiB over USB.</td>
+                </tr>
+                <tr>
+                  <td><code>samplingRate</code></td>
+                  <td><code>200000</code></td>
+                  <td>Up to about 200,000. Best if 42,000,000&nbsp;/&nbsp;<code>samplingRate</code> is an integer.</td>
+                  <td>Samples per second. The timer divides its 42&nbsp;MHz clock by a whole number, so other rates are rounded.</td>
+                </tr>
+                <tr>
+                  <td><code>NFFT</code></td>
+                  <td><code>2**11</code><br><span class="small">2,048</span></td>
+                  <td>A power of two, smaller than <code>nSamples</code>.</td>
+                  <td>Segment length for the FFT. Frequency resolution is <code>samplingRate / NFFT</code>, about 98&nbsp;Hz by default. A smaller <code>NFFT</code> averages more segments for a less noisy curve, at the cost of losing low frequencies.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Why 200&nbsp;kHz?</h3>
+          <p class="prose">The theoretical limit is 1&nbsp;MHz, the maximum rate of the Due's ADC. In practice it is lower: at 1&nbsp;MHz the 84&nbsp;MHz processor has only 84 clock cycles per sample, and the Arduino also sends 4 bytes to the PC for every sample. Tests put the practical upper limit at 200&nbsp;kHz. Going faster means optimizing the code as well.</p>
+          <p class="prose">To give you a feeling for it: your ears respond up to 20&nbsp;kHz, many acquisition devices work at 30&nbsp;kHz, and a PC sound card runs at 192&nbsp;kHz at best.</p>
+        </div>
+      </section>
+
+      <section class="section alt" id="timing">
+        <div class="wrap">
+          <h2>Timing</h2>
+          <p class="section-lede">Two channels of the Due's timer counter keep the DAC and the ADC in step.</p>
+          <p class="prose">Channels 0 and 1 of <code>TC0</code> sit in the same block and start together from one 42&nbsp;MHz clock. The timing checks out on an oscilloscope. Their outputs trigger the converters: <code>TIOA1</code> triggers the DAC and <code>TIOA0</code> triggers the ADC. Each sample period lasts <code>rc = 42,000,000 / samplingRate</code> timer ticks, which is 210 at 200&nbsp;kS/s.</p>
+
+          <figure class="diagram">
+            <div class="scroll">
+            <svg class="timing" viewBox="0 0 620 212" role="img" aria-labelledby="timing-title timing-desc">
+              <title id="timing-title">Timing of the DAC and ADC triggers</title>
+              <desc id="timing-desc">TIOA1 rises 25 timer clocks before the middle of each period, so each new DAC value appears at mid-period. TIOA0 rises at the end of each period and triggers the ADC, halfway through the DAC value.</desc>
+              <g class="guide">
+                <line x1="240" y1="14" x2="240" y2="68"/>
+                <line x1="240" y1="100" x2="240" y2="176"/>
+                <line x1="380" y1="14" x2="380" y2="68"/>
+                <line x1="380" y1="100" x2="380" y2="176"/>
+                <line x1="520" y1="14" x2="520" y2="68"/>
+                <line x1="520" y1="100" x2="520" y2="176"/>
+              </g>
+              <text class="row" x="12" y="40">TIOA1</text>
+              <text class="row" x="12" y="88">DAC1</text>
+              <text class="row" x="12" y="132">TIOA0</text>
+              <text class="row" x="12" y="170">ADC</text>
+              <path class="sig" d="M100 46 H153 V24 H240 V46 H293 V24 H380 V46 H433 V24 H520 V46 H573 V24 H584"/>
+              <path class="bus" d="M100 72 H164 L170 84 L164 96 H100"/>
+              <path class="bus" d="M170 84 L176 72 H304 L310 84 L304 96 H176 Z"/>
+              <path class="bus" d="M310 84 L316 72 H444 L450 84 L444 96 H316 Z"/>
+              <path class="bus" d="M584 72 H456 L450 84 L456 96 H584"/>
+              <text class="val" x="133" y="88">x<tspan class="sub" dy="4">0</tspan></text>
+              <text class="val" x="240" y="88">x<tspan class="sub" dy="4">1</tspan></text>
+              <text class="val" x="380" y="88">x<tspan class="sub" dy="4">2</tspan></text>
+              <text class="val" x="517" y="88">x<tspan class="sub" dy="4">3</tspan></text>
+              <path class="sig" d="M100 116 H170 V138 H240 V116 H310 V138 H380 V116 H450 V138 H520 V116 H584"/>
+              <path class="mark" d="M240 156 l-6 10 h12 z"/>
+              <path class="mark" d="M380 156 l-6 10 h12 z"/>
+              <path class="mark" d="M520 156 l-6 10 h12 z"/>
+              <path class="dim" d="M153 52 V60 M170 52 V60 M153 56 H170"/>
+              <text class="note" x="176" y="60">25 clocks</text>
+              <path class="dim" d="M240 184 V192 M380 184 V192 M240 188 H380"/>
+              <text class="note" x="310" y="206" text-anchor="middle">one period: rc = 42 MHz / samplingRate</text>
+            </svg>
+            </div>
+            <figcaption>Drawn to scale for 200&nbsp;kS/s. Dashed lines mark the moments the ADC samples <code>A7</code>, each halfway through a DAC value.</figcaption>
+          </figure>
+
+          <p class="prose">The DAC puts its value out 25 clocks after its trigger, so <code>TIOA1</code> rises at <code>rc/2 − 25</code> and the new value appears at mid-period. <code>TIOA0</code> rises at the end of the period and starts the ADC, which then samples the center of each DAC value, well clear of the transitions.</p>
+        </div>
+      </section>
+
+      <section class="section" id="ideas">
+        <div class="wrap">
+          <h2>Ideas and contributions</h2>
+          <p class="section-lede">Open items from the <a href="https://github.com/hamed/snowWhiteNoise/blob/master/TODO.md">to-do list</a>. Pull requests are welcome.</p>
+          <ul class="list prose">
+            <li>Make the Python script work with Python 3.</li>
+            <li>Add pink noise, which suits sound systems better.</li>
+            <li>Use the internal amplifier of the Arduino's ADC.</li>
+            <li>Read <code>nSamples</code> and <code>samplingRate</code> from the command line.</li>
+            <li>Make a shield.</li>
+            <li>Make a library.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section alt" id="references">
+        <div class="wrap">
+          <h2>References</h2>
+
+          <h3>Books</h3>
+          <ul class="refs">
+            <li class="ref">
+              <a class="ref-title" href="https://link.amazon/B05vbTHwl">Random Data: Analysis and Measurement Procedures</a>, 4th ed.
+              <span class="by">Julius S. Bendat and Allan G. Piersol</span>
+              <p>The standard reference on spectral density and frequency-response estimation from random signals, the theory behind this project.</p>
+            </li>
+            <li class="ref">
+              <a class="ref-title" href="https://www.analog.com/en/resources/technical-books/scientist_engineers_guide.html">The Scientist and Engineer's Guide to Digital Signal Processing</a><span class="badge">Free online</span>
+              <span class="by">Steven W. Smith</span>
+              <p>A practical introduction to sampling, the FFT, digital filters and spectral analysis.</p>
+            </li>
+            <li class="ref">
+              <a class="ref-title" href="https://link.amazon/B0j2WiZFR">System Identification: A Frequency Domain Approach</a>, 2nd ed.
+              <span class="by">Rik Pintelon and Johan Schoukens</span>
+              <p>How to measure frequency response functions properly, including the choice of excitation signal and the handling of noise.</p>
+            </li>
+          </ul>
+
+          <h3>Boards</h3>
+          <ul class="refs">
+            <li class="ref">
+              <a class="ref-title" href="https://link.amazon/B096unXFi">Arduino Due (A000062)</a><span class="badge">Used in this project</span>
+              <p>The board the sketch is written for. It has the true random number generator, the DAC and the ADC on one chip.</p>
+            </li>
+            <li class="ref">
+              <a class="ref-title" href="https://link.amazon/B0cxX3FLd">Arduino GIGA R1 WiFi (ABX00063)</a><span class="badge muted">Untested alternative</span>
+              <p>The GIGA exposes <code>DAC1</code> and <code>A7</code>. Porting the project would take these steps:</p>
+              <ul>
+                <li>Port the sketch to the STM32 hardware TRNG and synchronized timer-triggered ADC and DAC DMA.</li>
+                <li>Send the binary stream over USB-C and move debug output to <code>Serial1</code>.</li>
+                <li>Update the DAC scaling in the Python script.</li>
+                <li>Keep the existing serial format for 12-bit ADC samples. Full 16-bit capture requires a change to the format and the decoder.</li>
+              </ul>
+            </li>
+          </ul>
+
+          <h3>Cite this work</h3>
+          <p class="prose">If Snow White Noise helps your teaching or research, please cite it through its Zenodo DOI.</p>
+          <a class="doi" href="https://zenodo.org/badge/latestdoi/21629/hamed/snowWhiteNoise"><img src="https://zenodo.org/badge/21629/hamed/snowWhiteNoise.svg" alt="DOI on Zenodo" width="186" height="20" loading="lazy"></a>
+
+          <p class="disclosure">Some links on this page are Amazon affiliate links. As an Amazon Associate I earn from qualifying purchases.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p><strong>Snow White Noise and the Black Box</strong> by <a href="https://github.com/hamed">Hamed Seyed-allaei</a>. Released under the <a href="https://github.com/hamed/snowWhiteNoise/blob/master/LICENSE">GNU General Public License</a>.</p>
+        <p><a href="https://github.com/hamed/snowWhiteNoise">Source on GitHub</a> · <a href="https://github.com/hamed/snowWhiteNoise/tree/master/examples">Example files</a> · <a href="https://zenodo.org/badge/latestdoi/21629/hamed/snowWhiteNoise">Cite on Zenodo</a></p>
+      </div>
+    </footer>
   </body>
 </html>
